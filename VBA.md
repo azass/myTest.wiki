@@ -3,6 +3,7 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\mscorlib.tlb（dllではありま�
 Microsoft Common Language Runtime Class Library
 
 参照してもチェックが付かない場合がありますが、その場合は参照設定が不要ですので気にせず未設定で構いません。
+
 Sub ArrayListSort(ary() As Variant)
     Dim aryList As Object   '// ArrayList
     Dim s                   '// 文字列
