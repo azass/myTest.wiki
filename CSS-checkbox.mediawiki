@@ -1,0 +1,11 @@
+.position input{
+	position:relative;
+  top:-2px;
+}
+
+<div class="position">
+	<label>チェックボックス<input type="checkbox" /></label><br>
+	<label>チェックボックス<input type="checkbox" /></label><br>
+	<label>チェックボックス<input type="checkbox" /></label><br>
+	<label>チェックボックス<input type="checkbox" /></label><br>
+</div>
