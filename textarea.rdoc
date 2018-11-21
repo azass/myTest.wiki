@@ -10,7 +10,7 @@
 $(function() {
   $("[id=textarea]").each(function(){
     if( $(this).get(0).scrollHeight > $(this).get(0).offsetHeight ){
-      $(this).height( $(this).get(0).scrollHeight );
+      $(this).height( $(this).get(0).scrollHeight - 15);
     }
   });
 });
@@ -18,19 +18,27 @@ $(function() {
 </script>
 </head>
 <body >
-<div>
+
+  <table style="border: solid 1px #000000; border-collapse: collapse;">
+    <tr style="border: solid 1px #000000; border-collapse: collapse;">
+      <td style="border: 1px;">
 <textarea id="textarea" wrap="off"  style="border:none;resize:none;width:300px;outline: 0;overflow:hidden;" readonly>
 長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章
 長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章
 長い文章長い文章長い文章長い文章長い文章
 </textarea>
-</div>
-<div>
-<textarea id="textarea" wrap="off"  style="border:none;resize:none;width:400px;outline: 0;" readonly>
+</td>
+</tr>
+<tr style="border: solid 1px #000000; border-collapse: collapse;">
+  <td style="border: 1px;">
+<textarea id="textarea" wrap="off"  style="border:none;resize:none;width:400px;outline: 0;overflow:hidden;" readonly>
 長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章
 長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章長い文章
 長い文章長い文章長い文章長い文章長い文章
 </textarea>
-</div>
+</td>
+</tr>
+</table>
+
 </body>
 </html>
