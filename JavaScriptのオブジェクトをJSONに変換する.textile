@@ -1,0 +1,55 @@
+$(function() {
+	var requestObj = {
+		message : null,
+	};
+	$("#request").click(function() {
+		//リクエスト用のオブジェクトに値を詰め込む
+		requestObj.message = $("#message").val();
+		//JavaScriptのオブジェクトをJSONに変換する
+		var requestJson = $.toJSON(requestObj);
+		console.log(requestJson);
+
+		$.ajax({
+			type: "GET",
+			url : "/test_project/jsontest",
+			data: {requestJs : requestJson},
+			success : function(data) {
+				//alert(data.responseMessage);
+				$("#result").append(data.responseMessage);
+			},
+			error : function(XMLHttpRequest, textStatus, errorThrown) {
+				alert("リクエスト時になんらかのエラーが発生しました：" + textStatus +":\n" + errorThrown);
+			}
+		});
+
+	});
+});
+
+package controller;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import model.MessageBean;
+import net.arnx.jsonic.JSON;
+
+public class JsonTestServlet extends HttpServlet {
+	private final String REQUEST_STRING = "requestJs";
+	public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+		String parameter = req.getParameter(REQUEST_STRING);
+		MessageBean bean = JSON.decode(parameter, MessageBean.class);
+		//サーブレットに送信されたメッセージが表示される。
+		System.out.println(bean.getMessage());
+
+		String responseJson = "{\"responseMessage\" : \"サーブレットからの返信です\"}";
+		res.setContentType("application/json;charset=UTF-8");
+		PrintWriter out = res.getWriter();
+		out.print(responseJson);
+
+	}
+}
