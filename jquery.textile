@@ -19,3 +19,10 @@ var obj = source.reduce(function(o, val) { o[val] = val; return o; }, {});
 
 // Demo output
 document.write(JSON.stringify(obj));
+
+var arr = [{name: 'a', value: 'b', other: 'c'}, {name: 'd', value: 'e', other: 'f'}];
+
+var obj = arr.reduce(function ( total, current ) {
+    total[ current.name ] = current.value;
+    return total;
+}, {});
