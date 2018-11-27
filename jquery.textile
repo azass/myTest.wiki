@@ -1,0 +1,21 @@
+http://www.jquerystudy.info/reference/css/outerHeight.html
+
+var officersIds = [];
+officers.forEach(function (officer) {
+  officersIds.push(officer.id);
+});
+
+var officersIds = officers.map(function (officer) {
+  return officer.id
+});
+
+// Demo data
+var source = ['someValue1', 'someValue2', 'someValue3', 'other4', 'other5'];
+
+
+// This is the "conversion" part
+var obj = source.reduce(function(o, val) { o[val] = val; return o; }, {});
+
+
+// Demo output
+document.write(JSON.stringify(obj));
