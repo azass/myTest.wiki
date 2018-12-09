@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>test of jquery</title>
+    <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script>
+        function Editor() {
+          
+          this.sel;
+          
+          this._get = function() {
+            if (this.sel[0].className == "sel1") {
+              return '<select id="sel" class="sel1">';
+            }
+            else if (this.sel[0].className == "sel2") {
+              return '<select id="sel" class="sel2">';
+            }
+            return '';
+          }
+          this.addUp = function() {
+            var s = this.sel;
+            var ss = this._get();
+            this.sel.before(ss);
+          };
+          this.addBelow = function() {
+            sel.after(_get());
+          };
+          this.dele = function() {
+            sel.detach();
+          };
+          this.setSel = function(sel) {
+            this.sel = sel;
+          }
+        }
+        function myEditor() {
+          var selection;
+          var shouldSave = false;
+          
+          function _get() {
+            if (selection.attr('class') == "sel1") {
+              return '<select id="sel" class="sel1">';
+            }
+            else if (selection[0].className == "sel2") {
+              return '<select id="sel" class="sel2">';
+            }
+            return '';
+          }
+          function addUp() {
+            selection.before(_get());
+            shouldSave = true;
+          }
+          function addBelow() {
+            selection.after(_get());
+          }
+          function dele() {
+            selection.detach();
+          }
+          function setSel(_sel) {
+            selection = _sel;
+          }
+          function sub() {
+            window.open('sub.html', 'child1', 'width=320,height=240');
+          }
+          function callback() {
+            console.log("OK");
+          }
+          function getShouldSave() {
+            return shouldSave;
+          }
+          
+          return {
+            addUp: addUp,
+            addBelow: addBelow,
+            dele: dele,
+            setSel: setSel,
+            sub: sub,
+            shouldSave: getShouldSave,
+            callback: callback
+          };
+        }
+        
+        function CallbackObserver() {
+          this._editor;
+          this.callback = function() {
+            this._editor.callback();
+          }
+        }
+        var callbackObserver = new CallbackObserver();
+        
+        function callback() {
+          callbackObserver.callback();
+        }
+        
+        function register(shouldSave) {
+          console.log(shouldSave);
+        }
+        $(function () {
+          var editor = new Editor();
+          var edit = myEditor();
+          callbackObserver._editor = edit;
+          $(document).on('click',"#sel",function() {
+            edit.setSel($(this));
+          });
+          $("#addUp").click(function () {edit.addUp();});
+
+          $("#addBelow").click(function () {edit.addBelow();});
+
+          $("#delete").click(function () { edit.dele(); });
+
+          $("#sub").click(function() { callback(); } );
+          
+          $("#register").click(function() { register(edit.shouldSave()); } );
+        });
+    </script>
+</head>
+
+<body>
+  <input id="addUp" type="button" value="ADD UP" />
+  <input id="addBelow" type="button" value="ADD BELOW" />
+  <input id="delete" type="button" value="DELETE" />
+  <input id="sub" type="button" value="SUB" />
+  <input id="register" type="button" value="REG" />
+  <table>
+    <tr style="display: table;">
+      <td style="display: block;"><select id="sel" class="sel1"></select></td>
+      <td style="display: block;"><select id="sel" class="sel2"></select></td>
+    </tr>
+  </table>
+</body>
+
+</html>
