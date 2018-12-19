@@ -28,3 +28,7 @@ https://qiita.com/bgn_nakazato/items/0b0c1b8a23dcaa7959df
         con.close();
     }
     catch(Exception en) {}
+
+java.sql.Date d = rs.getDate("hoge");
+java.sql.Time t = rs.getTime("hoge");
+java.sql.Timestamp ts = rs.getTimestamp("hoge");
