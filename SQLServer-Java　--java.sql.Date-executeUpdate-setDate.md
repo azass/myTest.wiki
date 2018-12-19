@@ -32,3 +32,6 @@ https://qiita.com/bgn_nakazato/items/0b0c1b8a23dcaa7959df
 java.sql.Date d = rs.getDate("hoge");
 java.sql.Time t = rs.getTime("hoge");
 java.sql.Timestamp ts = rs.getTimestamp("hoge");
+
+long endDate = sdf.parse("2017-05-26").getTime() + 24L * 60L * 60L * 1000L;
+    long now = new Date().getTime();
