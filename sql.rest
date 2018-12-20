@@ -1,3 +1,13 @@
+List<String> conds = new ArrayList<String>();
+if ( != null) {
+  conds.add();
+}
+if ( != null) {
+  conds.add();
+}
+if ( != null) {
+  conds.add();
+}
 SELECT 
  v1.BookNo, v1.JobNo, v1.Ltr
 FROM
