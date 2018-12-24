@@ -11,12 +11,12 @@ if ( != null) {
 SELECT 
  v1.BookNo, v1.JobNo, v1.Ltr
 FROM
-(SELECT DISTINCT t1.BookNo, t1.JobNo, t1.Ltr FROM T_D_tejun t1 WHERE t1.conds.get(0) like ?) v1
+(SELECT DISTINCT t1.BookNo, t1.JobNo, t1.Ltr FROM T t1 WHERE t1.conds.get(0) like ?) v1
 if (conds.size() > 1) {
- INNER JOIN (SELECT DISTINCT t2.BookNo, t2.JobNo, t2.Ltr FROM T_D_tejun t2 WHERE t2.conds.get(1) like ?) v2
+ INNER JOIN (SELECT DISTINCT t2.BookNo, t2.JobNo, t2.Ltr FROM T t2 WHERE t2.conds.get(1) like ?) v2
    ON v1.BookNo = v2.BookNo AND v1.JobNo = v2.JobNo AND v1.Ltr = v2.Ltr)
 }
 if (conds.size() > 2) {
- INNER JOIN (SELECT DISTINCT t3.BookNo, t3.JobNo, t3.Ltr FROM T_D_tejun t3 WHERE t3.conds.get(2) like ?) v3
+ INNER JOIN (SELECT DISTINCT t3.BookNo, t3.JobNo, t3.Ltr FROM T t3 WHERE t3.conds.get(2) like ?) v3
    ON v2.BookNo = v3.BookNo AND v2.JobNo = v3.JobNo AND v2.Ltr = v3.Ltr)   
 }
