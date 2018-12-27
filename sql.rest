@@ -19,4 +19,15 @@ if (conds.size() > 1) {
 if (conds.size() > 2) {
  INNER JOIN (SELECT DISTINCT t3.BookNo, t3.JobNo, t3.Ltr FROM T t3 WHERE t3.conds.get(2) like ?) v3
    ON v2.BookNo = v3.BookNo AND v2.JobNo = v3.JobNo AND v2.Ltr = v3.Ltr)   
-}
+}SQL ServerではvarcharがSJIS、nvarcharがUnicodeなので、SQLがnvarcharとして実行されており、テーブルのカラムの型がvarcharだったので暗黙的な変換が行われるため、遅くなっているということがわかりました。
+
+いくら暗黙的変換と言えども遅すぎな気はしますが。
+
+対策として以下の２つが考えられます。
+
+SQLのほうでキャスト（キャスト処理に若干時間がかかるが、暗黙的変換の比ではない）
+JDBCの接続プロパティ「sendStringParametersAsUnicode」をfalseにする。（デフォルトはtrue）
+接続プロパティについては以下を参照。
+接続プロパティの設定 | Microsoft Docs
+
+https://docs.microsoft.com/ja-jp/sql/connect/jdbc/setting-the-connection-properties?view=sql-server-2017
