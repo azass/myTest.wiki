@@ -1,0 +1,23 @@
+<select id="ddlEmployee" class="form-control">
+    <option value="">-- Select --</option>
+    <option value="1" data-city="Washington" data-doj="20-06-2011">John</option>
+    <option value="2" data-city="California" data-doj="10-05-2015">Clif</option>
+    <option value="3" data-city="Delhi" data-doj="01-01-2008">Alexander</option>
+    <option value="4" data-city="Bangalore" data-doj="16-10-2005">Jack</option>
+    <option value="4" data-city="Chennai" data-doj="18-12-2005">Anthony</option>
+  </select>
+以下のコードを使用して、jqueryを使用して複数の選択オプション値を取得します。
+
+$("#ddlEmployee").change(function () {
+  var cntrol = $(this);
+  
+  var City = 'City : ' + cntrol.find(':selected').data('city');
+  var doj = ', DOJ : ' + cntrol.find(':selected').data("doj");
+  var value = ', Value : ' + cntrol.val();     
+  var finalvalue = City + doj + value;
+  
+  if(cntrol.val() == "")
+   finalvalue = "---";
+  $('#lblSel').text(finalvalue);  
+  
+ });
