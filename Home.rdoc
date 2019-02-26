@@ -51,3 +51,10 @@
 </body>
 
 </html>
+
+getErrSet(String opNo)
+Map<String, Set<String>> errInpIds = resultJson.get("errInpIds");
+if (!errInpIds.containKeys(opNo)) {
+  errInpIds.put(opNo, new HashSet<String>);
+}
+return (Set<String>)errInpIds.get(opNo);
