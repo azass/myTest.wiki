@@ -58,3 +58,5 @@ if (!errInpIds.containKeys(opNo)) {
   errInpIds.put(opNo, new HashSet<String>);
 }
 return (Set<String>)errInpIds.get(opNo);
+
+Set<String> errInpIdSet = ()?new HashSet<String>(): getErrInpIdSet(opNo);
