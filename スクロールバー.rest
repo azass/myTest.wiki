@@ -1,5 +1,4 @@
 .scrollbar_none{
-    height:200px;
     overflow-y:auto;
     -ms-overflow-style:none;
 }
