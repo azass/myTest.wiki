@@ -1,0 +1,8 @@
+*  属性一覧取得
+
+*  setter一覧取得
+
+*  クリップボードへコピー
+    Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+    StringSelection selection = new StringSelection(select);
+    clipboard.setContents(selection, selection);
