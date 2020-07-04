@@ -15,9 +15,9 @@
                     mkdir /webMD/userA
                     mkdir /webMD/userB
                     mkdir /webMD/userC
-                    echo "/dev/mapper/vg0-userA /webMD/userA ext4 defaults 0 2" >> /etc/fstab
-                    echo "/dev/mapper/vg0-userB /webMD/userB ext4 defaults 0 2" >> /etc/fstab
-                    echo "/dev/mapper/vg0-userC /webMD/userC ext4 defaults 0 2" >> /etc/fstab
+                    tune2fs -l /dev/mapper/vg0-userA | grep UUID | sed -e 's/Filesystem UUID:/UUID=/g' | sed -e 's/ //g' | sed -e "s/\$/ \/webMD\/userA ext4 defaults 0 2/" >> /etc/fstab
+                    tune2fs -l /dev/mapper/vg0-userB | grep UUID | sed -e 's/Filesystem UUID:/UUID=/g' | sed -e 's/ //g' | sed -e "s/\$/ \/webMD\/userB ext4 defaults 0 2/" >> /etc/fstab
+                    tune2fs -l /dev/mapper/vg0-userC | grep UUID | sed -e 's/Filesystem UUID:/UUID=/g' | sed -e 's/ //g' | sed -e "s/\$/ \/webMD\/userC ext4 defaults 0 2/" >> /etc/fstab
                     mount -a
                     sudo useradd -d /webMD/userA userA > /tmp/useradd1.log 2>&1
                     sudo useradd -d /webMD/userB userB > /tmp/useradd2.log 2>&1
