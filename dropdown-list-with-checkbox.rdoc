@@ -1,37 +1,46 @@
 <!DOCTYPE html>
 <html>
-
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title></title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
-        integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
-</head>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
+      integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS"
+      crossorigin="anonymous"
+    />
+  </head>
 
-<body>
+  <body>
     <script src="https://sdk.amazonaws.com/js/aws-sdk-2.410.0.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-        crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"
-        integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"
-        integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k"
-        crossorigin="anonymous"></script>
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"
+      integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"
+      integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/javascript">
-        $(document).ready(function () {
-            $(".dropdown-item").on('click', function () {
-                var v = $(this).text();
-                $.each($('tbody').children(), function (_, tr) {
-                    console.log(tr);
-                    if ($(tr).find('td')[2].textContent == v) {
-                        $(tr).show();
-                    } else {
-                        $(tr).hide();
-                    }
-                });
-            });
+      $(document).ready(function () {
+        $(".dropdown-item").on("click", function () {
+          var v = $(this).text();
+          $.each($("tbody").children(), function (_, tr) {
+            console.log(tr);
+            if ($(tr).find("td")[2].textContent == v) {
+              $(tr).show();
+            } else {
+              $(tr).hide();
+            }
+          });
+        });
         $("#ok").on("click", function () {
           var list = $.makeArray($("[name=test]:checked"));
           var dup = new Set();
@@ -65,77 +74,205 @@
             $("#all").prop("checked", flg);
           }
         });
+
+        $("#cidr").on("click", function () {
+          const ip4ToInt = (ip) =>
+            ip
+              .split(".")
+              .reduce((int, oct) => (int << 8) + parseInt(oct, 10), 0) >>> 0;
+
+          const isIp4InCidr = (ip, cidr) => {
+            const [range, bits = 32] = cidr.split("/");
+            const mask = ~(2 ** (32 - bits) - 1);
+            return (ip4ToInt(ip) & mask) === (ip4ToInt(range) & mask);
+          };
+
+          const isIp4InCidrs = (ip, cidrs) => isIp4InCidr(ip, cidrs);
+
+          var result = isIp4InCidrs("192.168.1.5", "10.10.0.0/16");
+          console.log(result);
         });
-        var show = true;
+      });
+      var show = true;
 
-        function showCheckboxes() {
-            var checkboxes =
-                document.getElementById("checkBoxes");
+      function showCheckboxes() {
+        var checkboxes = document.getElementById("checkBoxes");
 
-            if (show) {
-                checkboxes.style.display = "block";
-                show = false;
-            } else {
-                checkboxes.style.display = "none";
-                show = true;
-            }
-        } 
+        if (show) {
+          checkboxes.style.display = "block";
+          show = false;
+        } else {
+          checkboxes.style.display = "none";
+          show = true;
+        }
+      }
     </script>
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-toggle="modal"
+      data-target="#exampleModalLong"
+    >
+      Launch demo modal
+    </button>
+
     <table class="table">
-        <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
-                        aria-expanded="false">First</a>
-                    <div class="dropdown-menu">
-                        <div>
-                            <label for="first"><input type="checkbox" id="first" name="test" />checkBox1</label>
-                        </div>
-                        <div>
-                            <label for="second"><input type="checkbox" id="second" name="test" />checkBox2</label>
-                        </div>
-                        <div>
-                            <label for="third"><input type="checkbox" id="third" name="test" />checkBox3</label>
-                        </div>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="ok">OK</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm">Cancel</button>
-                    </div>
-                </th>
-                <th scope="col">Last</th>
-                <th scope="col">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
-                        aria-expanded="false">Handle</a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="javascript:void(0);">@mdo</a>
-                        <a class="dropdown-item" href="javascript:void(0);">@fat</a>
-                        <a class="dropdown-item" href="javascript:void(0);">@twitter</a>
-                    </div>
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <th scope="row">1</th>
-                <td>Mark</td>
-                <td>Otto</td>
-                <td>@mdo</td>
-            </tr>
-            <tr>
-                <th scope="row">2</th>
-                <td>Jacob</td>
-                <td>Thornton</td>
-                <td>@fat</td>
-            </tr>
-            <tr>
-                <th scope="row">3</th>
-                <td>Larry</td>
-                <td>the Bird</td>
-                <td>@twitter</td>
-            </tr>
-        </tbody>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">
+            <a
+              class="dropdown-toggle"
+              data-toggle="dropdown"
+              href="#"
+              role="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              >First</a
+            >
+            <div class="dropdown-menu">
+              <div>
+                <label for="all"
+                  ><input
+                    type="checkbox"
+                    id="all"
+                    name="test"
+                    checked
+                  />All</label
+                >
+              </div>
+              <div>
+                <label for="first"
+                  ><input
+                    type="checkbox"
+                    id="first"
+                    name="test"
+                    class="chk"
+                    checked
+                  />Mark</label
+                >
+              </div>
+              <div>
+                <label for="second"
+                  ><input
+                    type="checkbox"
+                    id="second"
+                    name="test"
+                    class="chk"
+                    checked
+                  />Jacob</label
+                >
+              </div>
+              <div>
+                <label for="third"
+                  ><input
+                    type="checkbox"
+                    id="third"
+                    name="test"
+                    class="chk"
+                    checked
+                  />Larry</label
+                >
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-sm"
+                id="ok"
+              >
+                OK
+              </button>
+              <button type="button" class="btn btn-outline-secondary btn-sm">
+                Cancel
+              </button>
+            </div>
+          </th>
+          <th scope="col">Last</th>
+          <th scope="col">
+            <a
+              class="dropdown-toggle"
+              data-toggle="dropdown"
+              href="#"
+              role="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              >Handle</a
+            >
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="javascript:void(0);">@mdo</a>
+              <a class="dropdown-item" href="javascript:void(0);">@fat</a>
+              <a class="dropdown-item" href="javascript:void(0);">@twitter</a>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+          <td>Mark</td>
+          <td>Otto</td>
+          <td>@mdo</td>
+        </tr>
+        <tr>
+          <th scope="row">2</th>
+          <td>Jacob</td>
+          <td>Thornton</td>
+          <td>@fat</td>
+        </tr>
+        <tr>
+          <th scope="row">3</th>
+          <td>Larry</td>
+          <td>the Bird</td>
+          <td>@twitter</td>
+        </tr>
+      </tbody>
     </table>
-
-</body>
-
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="exampleModalLong"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="exampleModalLongTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label for="modal-cb"
+                ><input
+                  type="checkbox"
+                  id="modal-cb"
+                  name="test"
+                />modal-cb</label
+              >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary" id="cidr">
+              Save changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
