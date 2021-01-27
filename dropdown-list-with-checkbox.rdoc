@@ -32,12 +32,39 @@
                     }
                 });
             });
-            $("#ok").on('click', function () {
-                var list = $.makeArray($('[name=test]:checked'));
-                $.each(list,function(_,data){
-                    console.log($(this).parent('label').text().trim());
-                });
+        $("#ok").on("click", function () {
+          var list = $.makeArray($("[name=test]:checked"));
+          var dup = new Set();
+          $.each(list, function (_, data) {
+            console.log($(this).parent("label").text().trim());
+            dup.add($(this).parent("label").text().trim());
+          });
+          $.each($("tbody").children(), function (_, tr) {
+            console.log(tr);
+            if (dup.has($(tr).find("td")[0].textContent)) {
+              $(tr).show();
+            } else {
+              $(tr).hide();
+            }
+          });
+        });
+        $("#all").on("click", function () {
+          var flg = $(this).prop("checked");
+          $.each($(".chk"), function (_, data) {
+            $(data).prop("checked", flg);
+          });
+        });
+        $(".chk").on("click", function () {
+          if ($(this).prop("checked") == false) {
+            $("#all").prop("checked", false);
+          } else {
+            var flg = true;
+            $.each($(".chk"), function (_, data) {
+              flg = flg && $(data).prop("checked");
             });
+            $("#all").prop("checked", flg);
+          }
+        });
         });
         var show = true;
 
